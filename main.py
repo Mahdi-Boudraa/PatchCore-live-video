@@ -1,4 +1,5 @@
 from src.backbone import *
+from src.memory_bank import *
 
 if __name__ == "__main__":
 
@@ -14,3 +15,8 @@ if __name__ == "__main__":
         patches = feature_extractor(dummy_input)
 
     print(f' Output Patch Embeddings shape: {patches.shape}')
+
+    memory_bank = MemoryBank(device)
+
+    memory_bank.add_features(patches)
+    memory_bank.coreset(0.01)
