@@ -32,3 +32,9 @@ class MemoryBank:
 
         self.memory_bank = self.memory_bank[selected_idx]
         print(f'memory bank compressed  to {len(self.memory_bank)} ')
+
+    def search(self, query_patches):
+        diff_matrix = torch.cdist(query_patches,self.memory_bank)
+        min_dist, _= torch.min(diff_matrix,dim=1)
+
+        return min_dist

@@ -20,3 +20,8 @@ if __name__ == "__main__":
 
     memory_bank.add_features(patches)
     memory_bank.coreset(0.01)
+
+    querry = torch.randn((784,1536)).to(device)
+    
+    min_dist = memory_bank.search(querry)
+    print(f'torch output shape: {min_dist.shape}')
