@@ -33,6 +33,8 @@ class SearchScore():
         self.text_color = (0, 0, 255) if self.image_score > self.threshold else (0, 255, 0) 
 
         return self.colored_heatmap, self.image_score, self.status_text,self.text_color
+
+    
     @staticmethod
     def _get_gaussian_kernel2d(kernel_size: int = 33, sigma: float = 4.0, device="cuda") -> torch.Tensor:
         """Generates a normalized 2D Gaussian kernel tensor formatted for F.conv2d [Out, In, H, W]."""

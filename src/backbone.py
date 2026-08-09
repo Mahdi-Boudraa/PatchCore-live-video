@@ -8,13 +8,12 @@ class Backbone_wide_resnet50(nn.Module):
     """
     features extractor from images using wide_resnet50_2
     """
-    def __init__(self):
+    def __init__(self,device='cuda'):
         super().__init__()
-
-        
+        self.device = device
         weights = Wide_ResNet50_2_Weights.DEFAULT
         if weights is not None:
-            self.model = wide_resnet50_2(weights= weights)
+            self.model = wide_resnet50_2(weights= weights).to(self.device)
         else:
             raise ImportError('Error importing model weights')
 
@@ -70,8 +69,8 @@ class Backbone_wide_resnet50(nn.Module):
         self.extracted_features.clear()
         with torch.no_grad():
             _ = self.model(x)
-        features_layer2 = self.extracted_features['layer2']
-        features_layer3 = self.extracted_features['layer3']    
+        features_layer2 = self.extracted_features['layer2'].to(self.device)
+        features_layer3 = self.extracted_features['layer3'].to(self.device) 
         concatenated = self.features_concatination(features_layer3,features_layer2)
         features_permuted = concatenated.permute(0,2,3,1) # change layout to BHWC; required by reshape
 
