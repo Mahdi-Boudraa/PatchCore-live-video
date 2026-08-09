@@ -37,4 +37,4 @@ class MemoryBank:
         diff_matrix = torch.cdist(query_patches,self.memory_bank)
         min_dist, _= torch.min(diff_matrix,dim=1)
 
-        return min_dist
+        return min_dist.reshape(1,1,28,28)
