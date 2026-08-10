@@ -1,15 +1,12 @@
-from src.backbone import *
-from src.memory_bank import *
-from src.image_transformer import ImageTransformer
-from src.search_score import *
-from src.Visualize import *
-from src.datasetloader import MVTecDataset
-from src.patchcore import PatchCore
+from .datasetloader import MVTecDataset
+from .patchcore import PatchCore
 
+def train_patchcore(patchcore:PatchCore,dataset_path:str='.\\datasets\\MVTec_AD',sampling_rate=0.01,memory_bank_path:str='.\\memory_banks'):
+    root_dir = dataset_path
 
-    root_dir = '.\\datasets\\MVTec_AD'
-
-    train_data_carpet = MVTecDataset(root_dir,'carpet','train')
-    patchcore_carpet = PatchCore('carpet',device)
+    train_data = MVTecDataset(root_dir,patchcore.category,'train')
+    patchcore_ = patchcore
     # fitting the model to our data and creating the da
-    patchcore_carpet.fit(train_data_carpet,sampling_rate=0.01)
+    patchcore_.fit(train_data,sampling_rate,memory_bank_path)
+
+    return patchcore

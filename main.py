@@ -1,3 +1,8 @@
+import torch
+from src.patchcore import PatchCore
+from src.save_images import Visualizer
+from src.train import train_patchcore
+from src.test import evaluate_patchcore
 
 if __name__ == "__main__":
 
@@ -5,7 +10,16 @@ if __name__ == "__main__":
 
     print(f'running test on device: {device}')
 
+    dataset_path = '.\\datasets\\MVTec_AD'
 
+    category = 'wood'
 
+    patchcore_carpet = PatchCore(category,device)
+    patchcore_carpet = train_patchcore(patchcore_carpet,dataset_path,sampling_rate=0.01,memory_bank_path='.\\memory_banks')
 
+    # memory_bank = '.\\memory_banks'
 
+    images,heatmaps,scores,y_true = evaluate_patchcore(patchcore_carpet,category)
+
+    viz = Visualizer()
+    viz.save_portfolio_images(images,heatmaps,scores,y_true,category=category,threshold=26.59)

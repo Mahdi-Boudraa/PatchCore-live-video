@@ -1,0 +1,89 @@
+carpet: threshold: 19.96
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 117
+Normal Samples     : 28
+Anomalous Samples  : 89
+Image-Level AUROC  : 99.36%
+
+bottle:  threshold: 21.27
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 83
+Normal Samples     : 20
+Anomalous Samples  : 63
+Image-Level AUROC  : 99.92%
+
+cable: threshold: 26.27
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 150
+Normal Samples     : 58
+Anomalous Samples  : 92
+Image-Level AUROC  : 95.00%
+
+capsule: threshold:22.08
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 132
+Normal Samples     : 23
+Anomalous Samples  : 109
+Image-Level AUROC  : 92.58%
+
+grid: threshold:20
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 78
+Normal Samples     : 21
+Anomalous Samples  : 57
+Image-Level AUROC  : 96.74%
+
+leather: threshold 35.9
+
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 124
+Normal Samples     : 32
+Anomalous Samples  : 92
+Image-Level AUROC  : 99.83%
+
+pill: threshold:22.29
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 167
+Normal Samples     : 26
+Anomalous Samples  : 141
+Image-Level AUROC  : 82.24%
+
+screw: threshold:18.80
+==================================================
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 160
+Normal Samples     : 41
+Anomalous Samples  : 119
+Image-Level AUROC  : 86.92%
+
+toothbrush: threshold:24.17
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 42
+Normal Samples     : 12
+Anomalous Samples  : 30
+Image-Level AUROC  : 83.33%
+
+transistor: threshold:23.68
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 100
+Normal Samples     : 60
+Anomalous Samples  : 40
+Image-Level AUROC  : 98.17%
+
+wood: threshold:26.59
+      PATCHCORE EVALUATION SUMMARY
+==================================================
+Total Test Samples : 79
+Normal Samples     : 19
+Anomalous Samples  : 60
+Image-Level AUROC  : 98.07%
