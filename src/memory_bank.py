@@ -1,12 +1,16 @@
 import torch
-
+from tqdm import tqdm
+import os
 
 class MemoryBank:
 
-    def __init__(self, device="cuda"):
+    def __init__(self, category:str='', device="cuda"):
         self.device = device
         self.features_list = []
+        self.category = category
         self.memory_bank = None
+        if os.path.exists('.\\memory_bank.pt'):
+            os.remove('.\\memory_bank.pt')
 
     def add_features(self, features: torch.Tensor):
         # 1. Store incoming batches in a Python list (avoids GPU fragmentation)
@@ -47,7 +51,7 @@ class MemoryBank:
         )  # Guard against precision errors
 
         # Greedy K-Center Selection Loop
-        for _ in range(1, n_samples):
+        for _ in tqdm(range(1, n_samples),desc='building coreset', unit='sample'):
             farthest_idx = torch.argmax(min_distances_sq).item()
             selected_idx.append(farthest_idx)
 
@@ -63,8 +67,7 @@ class MemoryBank:
 
         # Keep only selected coreset features
         self.memory_bank = self.memory_bank[selected_idx]
-        print(f'memory bank compressed to: {len(self.memory_bank)} ')
-
+        
     def search(self, query_patches):
         self._build_bank()
 
@@ -76,3 +79,6 @@ class MemoryBank:
         min_dist, _ = torch.min(diff_matrix, dim=1)
 
         return min_dist.reshape(1, 1, 28, 28)
+    
+    def _get_memory_bank(self):
+        return self.memory_bank

@@ -7,7 +7,7 @@ class SearchScore():
     '''
         apply it to the distances matrix to get a heatmap, and a score
     '''
-    def __init__(self,kernel_size=33,threshold:int=2.5):
+    def __init__(self,kernel_size=33,threshold:int=19):
         self.kernel_size=kernel_size
         self.kernel = self._get_gaussian_kernel2d(kernel_size)
         self.padding = kernel_size//2 
