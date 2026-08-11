@@ -12,14 +12,16 @@ if __name__ == "__main__":
 
     dataset_path = '.\\datasets\\MVTec_AD'
 
-    category = 'wood'
+    category = 'carpet'
 
     patchcore_carpet = PatchCore(category,device)
-    patchcore_carpet = train_patchcore(patchcore_carpet,dataset_path,sampling_rate=0.01,memory_bank_path='.\\memory_banks')
+    # patchcore_carpet = train_patchcore(patchcore_carpet,dataset_path,sampling_rate=0.01,memory_bank_path='.\\memory_banks')
+
+    patchcore_carpet = patchcore_carpet.load_memory_bank('.\\memory_banks','carpet')
 
     # memory_bank = '.\\memory_banks'
 
-    images,heatmaps,scores,y_true = evaluate_patchcore(patchcore_carpet,category)
+    # images,heatmaps,scores,y_true = evaluate_patchcore(patchcore_carpet,category)
 
-    viz = Visualizer()
-    viz.save_portfolio_images(images,heatmaps,scores,y_true,category=category,threshold=26.59)
+    # viz = Visualizer()
+    # viz.save_portfolio_images(images,heatmaps,scores,y_true,category=category,threshold=26.59)

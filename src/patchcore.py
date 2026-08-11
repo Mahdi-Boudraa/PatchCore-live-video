@@ -48,3 +48,7 @@ class PatchCore(nn.Module):
             colored_heatmap, image_score, status_text, text_color = self.search_score._get_search_scores(min_distances)
 
         return colored_heatmap, image_score, status_text, text_color
+
+
+    def load_memory_bank(self,memory_banks_path,category):
+        self.memory_bank.memory_bank = torch.load(f'{memory_banks_path}\\memory_bank_{category}.pt',map_location=torch.device('cuda'))
