@@ -18,7 +18,11 @@ frame_lock = threading.Lock()
 def init_patchcore(category, device="cuda"):
     patchcore = PatchCore(category, device)
     
-    # Path inside the Docker container environment
+    #### uncomment this if using python localy
+    # memory_banks = '.\\memory_banks'
+    ########
+
+    ##### uncomment this if running the code using docker compose
     memory_banks = "/app/memory_banks"
     patchcore.load_memory_bank(memory_banks, category)
 
@@ -34,7 +38,7 @@ def processing_loop():
 
     patch_core = init_patchcore(category, device)
 
-    # Fetch stream host from environment or fallback to host.docker.internal
+    #######  uncomment this is using docker container with compose up
     stream_host = os.getenv("STREAM_HOST", "host.docker.internal")
     stream_url = f"http://{stream_host}:5000/video"
     
@@ -43,6 +47,12 @@ def processing_loop():
     if not cap.isOpened():
         print(f"Error: Could not open camera stream at {stream_url}")
         return
+    ########
+
+    ######  uncomment this if running it localy with python live_video.py
+    # cap = cv2.VideoCapture(0)
+
+    ################
 
     print("Camera initialized successfully! Starting video processing loop...")
     prev_time = time.time()

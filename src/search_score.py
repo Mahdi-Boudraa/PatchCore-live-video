@@ -24,7 +24,7 @@ class SearchScore():
 
         smooth_heatmap = nn.functional.conv2d(interpolated_distance,self.kernel,padding=self.padding)
 
-        heatmap_np = smooth_heatmap.squeeze().cpu().numpy()
+        heatmap_np = np.power(smooth_heatmap.squeeze().cpu().numpy(),2)
     
         # Normalize heatmap values to [0, 255] range for OpenCV color mapping
         heatmap_norm = ((heatmap_np - heatmap_np.min()) / (heatmap_np.max() - heatmap_np.min() + 1e-8) * 255).astype(np.uint8)
