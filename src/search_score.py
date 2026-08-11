@@ -10,9 +10,10 @@ class SearchScore():
     '''
         apply it to the distances matrix to get a heatmap, and a score
     '''
-    def __init__(self,threshold,kernel_size=33):
+    def __init__(self,threshold,kernel_size=33,device='cuda'):
         self.kernel_size=kernel_size
-        self.kernel = self._get_gaussian_kernel2d(kernel_size)
+        self.device = device
+        self.kernel = self._get_gaussian_kernel2d(kernel_size, device=self.device)
         self.padding = kernel_size//2 
         self.threshold = threshold
         
@@ -39,7 +40,7 @@ class SearchScore():
 
     
     @staticmethod
-    def _get_gaussian_kernel2d(kernel_size: int = 33, sigma: float = 4.0, device="cuda") -> torch.Tensor:
+    def _get_gaussian_kernel2d(kernel_size: int = 33, sigma: float = 4.0, device="cpu") -> torch.Tensor:
         """Generates a normalized 2D Gaussian kernel tensor formatted for F.conv2d [Out, In, H, W]."""
     # Create 1D coordinate vector
         coords = torch.arange(kernel_size, dtype=torch.float32, device=device) - (kernel_size - 1) / 2
@@ -55,5 +56,3 @@ class SearchScore():
     
     # Reshape for Conv2d: [Out_Channels, In_Channels/Groups, Kernel_H, Kernel_W]
         return g2d.unsqueeze(0).unsqueeze(0)
-
-    

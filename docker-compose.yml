@@ -1,0 +1,18 @@
+services:
+  patchcore-live-app:
+    build: .
+    image: patchcore-live-app
+    ports:
+      - "5001:5001"
+    volumes:
+      # Mount entire local project into /app inside container
+      - .:/app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

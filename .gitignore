@@ -1,15 +1,24 @@
-# Python / Cache
+# Git
+.git
+.gitignore
+
+# Python cache & environments
 __pycache__/
-*.py[cod]
-*$py.class
-.venv/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
 env/
 
-# Data & Large Weights
-data/
-memory_bank/*.pt
+# Datasets & Checkpoints (Mount these dynamically or keep build slim)
+datasets/
+memory_banks/
+results/
+*.png
+*.jpg
 *.mp4
-*.avi
+*.gif
 
 # PyCharm / VS Code settings
 .idea/
