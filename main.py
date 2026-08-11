@@ -12,14 +12,21 @@ if __name__ == "__main__":
 
     dataset_path = '.\\datasets\\MVTec_AD'
 
-    category = 'carpet'
+    category = 'toothbrush'
 
-    patchcore_carpet = PatchCore(category,device)
+    patchcore_toothbrush = PatchCore(category,device)
     # patchcore_carpet = train_patchcore(patchcore_carpet,dataset_path,sampling_rate=0.01,memory_bank_path='.\\memory_banks')
 
-    patchcore_carpet = patchcore_carpet.load_memory_bank('.\\memory_banks','carpet')
+    memory_banks = '.\\memory_banks'
+    
+    patchcore_toothbrush.load_memory_bank(memory_banks,category)
 
-    # memory_bank = '.\\memory_banks'
+    img = 'C:\\Users\\test\\Documents\\Python_CV\\PatchCore\\datasets\\MVTec_AD\\toothbrush\\test\\defective\\005.png'
+
+    colored_heatmap, image_score, status_text, text_color = patchcore_toothbrush.predict(path=img,from_path=True)
+
+    print(image_score,status_text)
+
 
     # images,heatmaps,scores,y_true = evaluate_patchcore(patchcore_carpet,category)
 

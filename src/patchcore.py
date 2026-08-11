@@ -2,6 +2,8 @@ import torch
 import torch.nn as nn
 from tqdm import tqdm
 import os
+import cv2
+import json
 
 from src.backbone import Backbone_wide_resnet50
 from src.memory_bank import MemoryBank
@@ -14,9 +16,14 @@ class PatchCore(nn.Module):
         self.device = device
         self.feature_extractor = Backbone_wide_resnet50()
         self.memory_bank = MemoryBank(category,device)
-        self.search_score = SearchScore()
         self.category = category
 
+        with open('.\\thresholds.json', 'r') as file:
+            thresholds = json.load(file)
+
+        self.threshold = float(thresholds.get(self.category))
+
+        self.search_score = SearchScore(self.threshold)
 
     def fit(self,train_loader,sampling_rate = 0.01,memory_bank_path='.'):
 
@@ -36,7 +43,9 @@ class PatchCore(nn.Module):
 
 
 
-    def predict(self, input_image):
+    def predict(self, input_image='',path='',from_path= False):
+        if from_path:
+            input_image = cv2.imread(path)
         transformer = ImageTransformer(input_image, target_size=(224, 224), device=self.device)
         frame_tensor = transformer.get_frame_tensor()
         
