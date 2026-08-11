@@ -40,7 +40,7 @@ def processing_loop():
 
     #######  uncomment this is using docker container with compose up
     stream_host = os.getenv("STREAM_HOST", "host.docker.internal")
-    stream_url = f"http://{stream_host}:5000/video"
+    stream_url = f"http://{stream_host}:5000/video"  # this is the camera source http, can later be replaced by an API call
     
     cap = cv2.VideoCapture(stream_url)
 

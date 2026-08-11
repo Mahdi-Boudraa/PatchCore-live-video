@@ -1,0 +1,38 @@
+# Version control
+.git
+.gitignore
+
+# Python bytecode & cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments & virtualenvs
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Large Datasets & Model Weights/Checkpoints
+# Excluded from the build context so image builds remain fast and small.
+datasets/
+data/
+*.pt
+*.pth
+
+# Application Outputs & Temporary Directories
+results/
+assets/
+.idea/
+.vscode/
+
+# Docker configuration files
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# OS metadata files
+.DS_Store
+Thumbs.db
