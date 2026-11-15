@@ -18,6 +18,7 @@ results/
 *.png
 *.jpg
 *.mp4
+!results/recording.gif
 
 # PyCharm / VS Code settings
 .idea/
