@@ -11,7 +11,7 @@ An industrial-grade, real-time anomaly detection and defect localization pipelin
 
 ## Live Demo
 
-![Live Anomaly Detection Demo](results/recording.gif)
+![Live Anomaly Detection Demo](recording.gif)
 
 ---
 
