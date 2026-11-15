@@ -18,7 +18,6 @@ results/
 *.png
 *.jpg
 *.mp4
-*.gif
 
 # PyCharm / VS Code settings
 .idea/
