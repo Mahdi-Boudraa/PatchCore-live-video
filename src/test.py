@@ -6,7 +6,7 @@ from .image_transformer import ImageTransformer
 from sklearn.metrics import roc_auc_score
 import os
 
-def evaluate_patchcore(patchcore:PatchCore,category,dataset_path:str='.\\datasets\\MVTec_AD',load_memory_bank=False,memory_banks:str=None):
+def evaluate_patchcore(patchcore:PatchCore,category,dataset_path:str='./datasets/MVTec_AD',load_memory_bank=False,memory_banks:str=None):
     if load_memory_bank:
         path_to_file = os.path.join(memory_banks,f'memory_bank_{category}.pt')
         patchcore.memory_bank.memory_bank = torch.load(path_to_file,map_location=torch.device('cuda'))

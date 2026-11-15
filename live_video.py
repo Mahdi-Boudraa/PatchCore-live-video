@@ -24,6 +24,7 @@ def init_patchcore(category, device="cuda"):
 
     ##### uncomment this if running the code using docker compose
     memory_banks = "/app/memory_banks"
+    #######
     patchcore.load_memory_bank(memory_banks, category)
 
     return patchcore

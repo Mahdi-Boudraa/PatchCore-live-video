@@ -31,7 +31,6 @@ assets/
 # Docker configuration files
 Dockerfile
 docker-compose.yml
-.dockerignore
 
 # OS metadata files
 .DS_Store
